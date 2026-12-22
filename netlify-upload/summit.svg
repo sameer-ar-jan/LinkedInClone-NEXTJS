@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 364">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffcd91"/><stop offset="1" stop-color="#fff3c9"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0H800V364H0z"/>
+<circle cx="616" cy="124" r="84" fill="#ff6540"/>
+<g fill="#103c41" font-family="Arial,sans-serif" font-weight="bold">
+<text x="42" y="55" font-size="18" letter-spacing="4">SUMMIT  /  HUNZA VALLEY</text>
+<text x="38" y="136" font-size="80" letter-spacing="-4">Design Week</text>
+<text x="44" y="178" font-size="24">18 – 20 JUNE  •  2027</text>
+</g>
+<path fill="#dd744d" d="M0 257L220 211 339 238 432 189 484 202 558 152 608 177 736 70 800 108V364H0"/>
+<path fill="#fff4ce" d="M608 177L736 70 800 108 750 95 756 110 719 100 682 148 689 126Z"/>
+<path fill="#468787" d="M0 203L97 261 230 237 312 258 401 221 441 232 564 181 648 231 800 151V364H0"/>
+<path fill="#205b60" d="M0 246L113 283 244 270 371 307 484 244 536 265 732 155 800 178V364H0"/>
+<path fill="#103c41" d="M0 277L186 303 293 338 434 307 515 314 800 204V364H0"/>
+<path fill="#ffca85" d="M490 364Q370 340 453 326T406 293Q551 315 480 327T590 364"/>
+</svg>

@@ -76,22 +76,23 @@ async function test() {
     await click("Video");
     const bytes = await page.evaluate(async () => {
       const canvas = document.createElement("canvas");
-      const ctx = canvas.getContext("2d");
+      const ctx = canvas.getContext("2d", { alpha: false });
+      ctx.fillStyle = "blue";
       const recorder = new MediaRecorder(canvas.captureStream(10), {
-        mimeType: "video/webm",
+        mimeType: "video/webm;codecs=vp8",
       });
-      const result = new Promise(
-        (resolve) =>
-          (recorder.ondataavailable = async (e) =>
-            resolve([...new Uint8Array(await e.data.arrayBuffer())])),
-      );
+      const chunks = [];
+      recorder.ondataavailable = (event) => chunks.push(event.data);
+      const stopped = new Promise(resolve => { recorder.onstop = resolve; });
       recorder.start();
       for (let i = 0; i < 10; i++) {
         ctx.fillRect(i * 10, 0, 10, 100);
         await new Promise((resolve) => setTimeout(resolve, 100));
       }
       recorder.stop();
-      return result;
+      await stopped;
+      recorder.stream.getTracks().forEach(track => track.stop());
+      return [...new Uint8Array(await new Blob(chunks).arrayBuffer())];
     });
     assert.ok(bytes.length > 0, "Chrome recorded an empty video");
     await page
@@ -103,6 +104,7 @@ async function test() {
       });
     await page.getByLabel("Post text").fill("Video test");
     await click("Post");
+    await page.locator("video").evaluate((video) => video.play());
     await page.waitForFunction(
       () => document.querySelector("video")?.videoWidth > 0,
     );

@@ -14,7 +14,7 @@ function App() {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    auth.onAuthStateChanged((userAuth) => {
+    return auth.onAuthStateChanged((userAuth) => {
       if (userAuth) {
         // user is logged in
         dispatch(
@@ -30,7 +30,7 @@ function App() {
         dispatch(logout());
       }
     });
-  }, []);
+  }, [dispatch]);
 
   return (
     <div className="app">
